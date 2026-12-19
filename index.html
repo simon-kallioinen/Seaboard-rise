@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RISE-inställningar</title>
-<meta name="claude:search" content="En mobilvänlig inställningspanel för ROLI Seaboard RISE som skickar SysEx, RPN och NRPN via Web MIDI. Man läser enhetens inställningar, byter mellan ROLIs fabrikspresets och egna sparade presets, och justerar 5D-känslighet, MIDI-läge, tonhöjd och CC-tilldelningar. Mörk panel i stil med ett hårdvaruredigeringsprogram, ett Dashboard-alternativ.">
+<title>RISE Settings</title>
+<meta name="claude:search" content="A mobile-friendly settings editor for the ROLI Seaboard RISE that sends SysEx, RPN and NRPN over Web MIDI. Read the device settings, switch between ROLI presets and your own saved presets, and adjust 5D sensitivity, MIDI mode, keyboard and controller CCs. A dark hardware-editor style panel, an alternative to ROLI Dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -41,21 +41,21 @@ select,input[type=number],input[type=text]{min-height:44px;border-radius:10px;bo
 .note{font-size:14px;color:var(--dim)}
 .msg{padding:12px 14px;border-radius:12px;border:1px solid var(--warn);color:var(--warn);font-size:15px}
 </style>
-<section class="top" aria-label="Anslutning">
+<section class="top" aria-label="Connection">
   <div class="row" style="justify-content:space-between">
-    <h1>RISE-inställningar</h1>
-    <span class="chip" id="chip"><span class="dot"></span><span id="chipTxt">Inte ansluten</span></span>
+    <h1>RISE Settings</h1>
+    <span class="chip" id="chip"><span class="dot"></span><span id="chipTxt">Not connected</span></span>
   </div>
   <div class="keys" id="keys" aria-hidden="true"></div>
-  <p id="devLine">Anslut din Seaboard RISE via USB eller Bluetooth MIDI och tryck på Anslut.</p>
+  <p id="devLine">Connect your Seaboard RISE over USB or Bluetooth MIDI and tap Connect.</p>
   <div class="row">
-    <button class="pri" id="btnConnect">Anslut</button>
-    <button id="btnRead" disabled>Läs från enheten</button>
-    <button id="btnDemo">Förhandsvisa utan enhet</button>
+    <button class="pri" id="btnConnect">Connect</button>
+    <button id="btnRead" disabled>Reload from device</button>
+    <button id="btnDemo">Preview without device</button>
   </div>
   <div class="row" id="portRow" hidden>
-    <label style="flex:1 1 220px">Utgång <select id="selOut"></select></label>
-    <label style="flex:1 1 220px">Ingång <select id="selIn"></select></label>
+    <label style="flex:1 1 220px">Output <select id="selOut"></select></label>
+    <label style="flex:1 1 220px">Input <select id="selIn"></select></label>
   </div>
   <div id="err" class="msg" hidden></div>
 </section>
@@ -70,18 +70,18 @@ select,input[type=number],input[type=text]{min-height:44px;border-radius:10px;bo
 .presets .user button:last-child{flex:none;padding:0 12px}
 </style>
 <section class="card" aria-labelledby="hPre">
-  <h2 id="hPre">Presets</h2>
+  <h2 id="hPre">ROLI presets</h2>
   <div class="presets" id="factory"></div>
-  <h2 style="margin-top:18px">Mina presets</h2>
+  <h2 style="margin-top:18px">My presets</h2>
   <div class="presets" id="mine"></div>
-  <p class="note" id="mineEmpty">Inga sparade än. Ställ in allt som du vill ha det och spara.</p>
+  <p class="note" id="mineEmpty">None saved yet. Set everything the way you want it, then save.</p>
   <div class="row" style="margin-top:10px">
-    <input type="text" id="presetName" placeholder="Namn, t.ex. GeoShred" style="flex:1 1 200px;width:auto">
-    <button id="btnSave">Spara nuvarande</button>
+    <input type="text" id="presetName" placeholder="Name, e.g. GeoShred" style="flex:1 1 200px;width:auto">
+    <button id="btnSave">Save as preset</button>
   </div>
   <div class="row" style="margin-top:10px">
-    <button id="btnExport">Exportera till fil</button>
-    <button id="btnImport">Läs in från fil</button>
+    <button id="btnExport">Export to file</button>
+    <button id="btnImport">Import from file</button>
     <input type="file" id="fileIn" accept=".json,application/json,text/plain" hidden>
   </div>
   <p class="note" id="ioNote" role="status"></p>
@@ -115,12 +115,12 @@ footer{margin-top:20px;font-size:14px;color:var(--dim)}
 footer a{color:var(--acc)}
 </style>
 <details>
-  <summary>MIDI-logg</summary>
+  <summary>MIDI log</summary>
   <pre id="log"></pre>
 </details>
 <footer>
-  <p>Protokollet kommer från det öppna projektet <a href="https://github.com/demixme/GRAB">GRAB</a> (MIT-licens), som har kartlagt hur ROLI Dashboard pratar med RISE. Gjord för originalet RISE 25/49 (firmware 1.x); funktioner som bara finns i RISE 2 visas när en sådan ansluts. Seaboard GRAND och BLOCKS stöds inte här.</p>
-  <p>Kräver en webbläsare med Web MIDI och SysEx: på iPhone en app som MIDIWeb Browser, annars Chrome eller Edge.</p>
+  <p>The protocol comes from the open-source project <a href="https://github.com/demixme/GRAB">GRAB</a> (MIT licence), which mapped how ROLI Dashboard talks to the RISE. Built for the original RISE 25/49 (firmware 1.x); RISE 2-only settings appear when one is connected. Seaboard GRAND and BLOCKS are not supported here.</p>
+  <p>Needs a browser with Web MIDI and SysEx: on iPhone an app such as MIDIWeb Browser, otherwise Chrome or Edge.</p>
 </footer>
 </main>
 
@@ -148,43 +148,43 @@ function midiMode(s){
 // ---- fields ----
 const opt = (...o) => o;
 const F = [
- {id:'mode',g:'MIDI',t:'seg',l:'MIDI-läge',o:opt('MPE','Multi','Single'),mode:1},
- {id:'zone',g:'MIDI',t:'seg',l:'MPE-zon',o:opt('Nedre','Övre'),mode:1,show:s=>s.mode===0},
- {id:'members',g:'MIDI',t:'step',l:'Antal kanaler',min:1,max:16,mode:1,show:s=>s.mode!==2},
- {id:'channel',g:'MIDI',t:'step',l:'Startkanal',min:1,max:16,mode:1,show:s=>s.mode!==0},
- {id:'bend',g:'MIDI',t:'sel',l:'Pitch bend-omfång',o:BENDS.map(String),vals:BENDS,mode:1},
- {id:'gTrk',g:'MIDI',t:'sel',l:'Glide- och slide-spårning',o:opt('Senast spelad','Högsta','Lägsta','Av'),base:1,w:v=>[...nrpn(0,v),...nrpn(7,v)]},
- {id:'pTrk',g:'MIDI',t:'sel',l:'Press-läge',o:opt('Poly aftertouch','Kanaltryck (senast spelad)','Kanaltryck (högsta)','Kanaltryck (lägsta)','Av'),w:v=>nrpn(4,v)},
- {id:'stS',g:'5D-känslighet',t:'range',l:'Strike',min:0,max:127,w:v=>setP(0x1A,v)},
- {id:'gS',g:'5D-känslighet',t:'range',l:'Glide',min:0,max:127,w:v=>setP(0x17,v)},
- {id:'sS',g:'5D-känslighet',t:'range',l:'Slide',min:0,max:127,w:v=>setP(0x18,v)},
- {id:'pS',g:'5D-känslighet',t:'range',l:'Press',min:0,max:127,w:v=>setP(0x19,v)},
- {id:'lS',g:'5D-känslighet',t:'range',l:'Lift',min:0,max:127,w:v=>setP(0x1B,v)},
- {id:'fixV',g:'5D-känslighet',t:'sw',l:'Fast anslagsstyrka',w:v=>setP(0x3A,v)},
- {id:'fixVal',g:'5D-känslighet',t:'range',l:'Fast värde',min:1,max:127,w:v=>setP(0x3B,v),show:s=>s.fixV===1},
- {id:'oct',g:'Tonhöjd och slide',t:'step',l:'Oktav',min:-4,max:4,w:v=>nrpn(2,v+4)},
- {id:'trans',g:'Tonhöjd och slide',t:'step',l:'Transponering',min:-12,max:12,w:v=>nrpn(3,v+64)},
- {id:'slideCc',g:'Tonhöjd och slide',t:'step',l:'Slide CC',min:0,max:127,w:v=>setP(0x38,v)},
- {id:'slideMode',g:'Tonhöjd och slide',t:'sel',l:'Slide-läge',o:opt('Absolut','Relativ unipolär','Relativ bipolär'),w:v=>setP(0x39,v)},
- {id:'legato',g:'Tonhöjd och slide',t:'sw',l:'Semitone legato (RISE 2)',w:v=>setP(0x4C,v),r2:1},
- {id:'fL',g:'CC-tilldelningar',t:'step',l:'Vänster fader',min:0,max:127,w:v=>setP(0x1C,v)},
- {id:'fM',g:'CC-tilldelningar',t:'step',l:'Mittfader',min:0,max:127,w:v=>setP(0x1D,v)},
- {id:'fR',g:'CC-tilldelningar',t:'step',l:'Höger fader',min:0,max:127,w:v=>setP(0x1E,v)},
- {id:'xyX',g:'CC-tilldelningar',t:'step',l:'XY-platta X',min:0,max:127,w:v=>setP(0x23,v)},
- {id:'xyY',g:'CC-tilldelningar',t:'step',l:'XY-platta Y',min:0,max:127,w:v=>setP(0x24,v)},
- {id:'pedal',g:'CC-tilldelningar',t:'step',l:'Pedal',min:0,max:127,w:v=>setP(0x08,v)},
- {id:'fwd',g:'CC-tilldelningar',t:'sw',l:'MIDI-vidarebefordran (RISE 2)',w:v=>setP(0x4D,v),r2:1},
- {id:'thr',g:'CC-tilldelningar',t:'sel',l:'MIDI-strypning (RISE 2)',o:opt('Av','Halv','Kvarts','Bara not på/av'),w:v=>setP(0x4E,v),r2:1},
+ {id:'stS',g:'Sensitivity',t:'range',l:'Strike',min:0,max:127,w:v=>setP(0x1A,v)},
+ {id:'gS',g:'Sensitivity',t:'range',l:'Glide',min:0,max:127,w:v=>setP(0x17,v)},
+ {id:'sS',g:'Sensitivity',t:'range',l:'Slide',min:0,max:127,w:v=>setP(0x18,v)},
+ {id:'pS',g:'Sensitivity',t:'range',l:'Press',min:0,max:127,w:v=>setP(0x19,v)},
+ {id:'lS',g:'Sensitivity',t:'range',l:'Lift',min:0,max:127,w:v=>setP(0x1B,v)},
+ {id:'fixV',g:'Sensitivity',t:'sw',l:'Fixed Velocity',w:v=>setP(0x3A,v)},
+ {id:'fixVal',g:'Sensitivity',t:'range',l:'Fixed Velocity Value',min:1,max:127,w:v=>setP(0x3B,v),show:s=>s.fixV===1},
+ {id:'mode',g:'MIDI output',t:'seg',l:'MIDI Mode',o:opt('MPE','Multi Channel','Single Channel'),mode:1},
+ {id:'zone',g:'MIDI output',t:'seg',l:'MPE Zone',o:opt('Lower','Upper'),mode:1,show:s=>s.mode===0},
+ {id:'members',g:'MIDI output',t:'step',l:'No. MIDI Channels',min:1,max:16,mode:1,show:s=>s.mode!==2},
+ {id:'channel',g:'MIDI output',t:'step',l:'MIDI Channel',min:1,max:16,mode:1,show:s=>s.mode!==0},
+ {id:'bend',g:'MIDI output',t:'sel',l:'Pitch Bend Range',o:BENDS.map(String),vals:BENDS,mode:1},
+ {id:'gTrk',g:'Expression',t:'sel',l:'Glide & Slide Tracking',o:opt('Last Played','Highest','Lowest','Disabled'),base:1,w:v=>[...nrpn(0,v),...nrpn(7,v)]},
+ {id:'pTrk',g:'Expression',t:'sel',l:'Press Mode',o:opt('Poly Aftertouch','Channel Pressure (Last Played)','Channel Pressure (Highest)','Channel Pressure (Lowest)','Disabled'),w:v=>nrpn(4,v)},
+ {id:'slideMode',g:'Expression',t:'sel',l:'Slide Mode',o:opt('Absolute','Relative Unipolar','Relative Bipolar'),w:v=>setP(0x39,v)},
+ {id:'slideCc',g:'Expression',t:'step',l:'Slide CC',min:0,max:127,w:v=>setP(0x38,v)},
+ {id:'oct',g:'Keyboard',t:'step',l:'Octave',min:-4,max:4,w:v=>nrpn(2,v+4)},
+ {id:'trans',g:'Keyboard',t:'step',l:'Transpose',min:-12,max:12,w:v=>nrpn(3,v+64)},
+ {id:'legato',g:'Keyboard',t:'sw',l:'Semitone Legato (RISE 2)',w:v=>setP(0x4C,v),r2:1},
+ {id:'fL',g:'Controller CCs',t:'step',l:'Left Fader CC',min:0,max:127,w:v=>setP(0x1C,v)},
+ {id:'fM',g:'Controller CCs',t:'step',l:'Middle Fader CC',min:0,max:127,w:v=>setP(0x1D,v)},
+ {id:'fR',g:'Controller CCs',t:'step',l:'Right Fader CC',min:0,max:127,w:v=>setP(0x1E,v)},
+ {id:'xyX',g:'Controller CCs',t:'step',l:'XY Pad X CC',min:0,max:127,w:v=>setP(0x23,v)},
+ {id:'xyY',g:'Controller CCs',t:'step',l:'XY Pad Y CC',min:0,max:127,w:v=>setP(0x24,v)},
+ {id:'pedal',g:'Controller CCs',t:'step',l:'Pedal CC',min:0,max:127,w:v=>setP(0x08,v)},
+ {id:'fwd',g:'Ports & power',t:'sw',l:'MIDI Port Forwarding (RISE 2)',w:v=>setP(0x4D,v),r2:1},
+ {id:'thr',g:'Ports & power',t:'sel',l:'MIDI Port Throttle (RISE 2)',o:opt('Off','Half','Quarter','Note On/Off'),w:v=>setP(0x4E,v),r2:1},
 ];
 const FID = Object.fromEntries(F.map(f=>[f.id,f]));
 
 // ROLI's built-in RISE presets (GRAB, from Dashboard's Rise.littlefootModes)
 const BASE = {gTrk:1,pTrk:1,oct:0,trans:0,fixV:0,slideCc:74,slideMode:0,bend:48,stS:101,gS:127,sS:127,pS:127,lS:127,fL:107,fM:109,fR:111,xyX:113,xyY:114,pedal:64};
 const FACTORY = [
- {n:'MPE',d:'15 kanaler, nedre zon',v:{...BASE,mode:0,zone:0,members:15}},
- {n:'Multi Channel',d:'Utan MPE-flagga',v:{...BASE,mode:1}},
- {n:'Single Channel',d:'Allt på kanal 1',v:{...BASE,mode:2,channel:1}},
- {n:'Piano',d:'Single, ingen glide',v:{...BASE,mode:2,channel:1,gS:0}},
+ {n:'MPE',d:'15 channels, lower zone',v:{...BASE,mode:0,zone:0,members:15}},
+ {n:'Multi Channel',d:'MPE flag off',v:{...BASE,mode:1}},
+ {n:'Single Channel',d:'Everything on channel 1',v:{...BASE,mode:2,channel:1}},
+ {n:'Piano',d:'Single Channel, Glide 0',v:{...BASE,mode:2,channel:1,gS:0}},
 ];
 
 // ---- state ----
@@ -198,7 +198,7 @@ function ctl(f){
   if(f.t==='range') return `<label for="${id}">${f.l}<output id="o_${f.id}"></output></label><input type="range" id="${id}" min="${f.min}" max="${f.max}">`;
   if(f.t==='seg') return `<label>${f.l}</label><div class="seg" role="group" aria-label="${f.l}">${f.o.map((o,i)=>`<button type="button" data-f="${f.id}" data-v="${i}">${o}</button>`).join('')}</div>`;
   if(f.t==='sel') return `<label for="${id}">${f.l}</label><select id="${id}">${f.o.map((o,i)=>`<option value="${f.vals?f.vals[i]:i+(f.base||0)}">${o}</option>`).join('')}</select>`;
-  if(f.t==='step') return `<label for="${id}">${f.l}</label><div class="step"><button type="button" data-d="-1" data-f="${f.id}" aria-label="Minska">−</button><input type="number" id="${id}" min="${f.min}" max="${f.max}" inputmode="numeric"><button type="button" data-d="1" data-f="${f.id}" aria-label="Öka">+</button></div>`;
+  if(f.t==='step') return `<label for="${id}">${f.l}</label><div class="step"><button type="button" data-d="-1" data-f="${f.id}" aria-label="Decrease">−</button><input type="number" id="${id}" min="${f.min}" max="${f.max}" inputmode="numeric"><button type="button" data-d="1" data-f="${f.id}" aria-label="Increase">+</button></div>`;
   if(f.t==='sw') return `<div class="sw"><label for="${id}">${f.l}</label><input type="checkbox" id="${id}"></div>`;
 }
 const groups=[...new Set(F.map(f=>f.g))];
@@ -234,12 +234,12 @@ $('cards').addEventListener('change',e=>{
 
 // ---- sending ----
 function hex(a){return a.map(x=>x.toString(16).padStart(2,'0')).join(' ')}
-function log(s){const l=$('log');l.textContent=(new Date().toLocaleTimeString('sv-SE')+'  '+s+'\n'+l.textContent).slice(0,8000)}
+function log(s){const l=$('log');l.textContent=(new Date().toLocaleTimeString()+'  '+s+'\n'+l.textContent).slice(0,8000)}
 function send(msgs){
   if(!msgs.length) return;
-  if(demo||!out){ msgs.forEach(m=>log('(förhandsvisning) → '+hex(m))); return; }
+  if(demo||!out){ msgs.forEach(m=>log('(preview) → '+hex(m))); return; }
   const t=performance.now();
-  msgs.forEach((m,i)=>{ try{ out.send(m,t+i*6); log('→ '+hex(m)); }catch(err){ showErr('Kunde inte skicka: '+err.message); } });
+  msgs.forEach((m,i)=>{ try{ out.send(m,t+i*6); log('→ '+hex(m)); }catch(err){ showErr('Could not send: '+err.message); } });
   flash();
 }
 function schedule(){ clearTimeout(timer); timer=setTimeout(flush,140); }
@@ -264,9 +264,9 @@ const txt=(d,o,n)=>{let s='';for(let i=o;i<o+n&&d[i];i++)s+=String.fromCharCode(
 function onMidi(e){
   const d=e.data;
   if(d[0]===0xF0&&d[4]===0x78&&d[5]===0x3A){
-    log('← tillståndsdump, '+d.length+' byte');
+    log('← state dump, '+d.length+' bytes');
     const model=txt(d,6,8);
-    if(model.startsWith('GRND')||d.length<224){ showErr('Det här ser ut som en Seaboard GRAND, som sidan inte stöder.'); return; }
+    if(model.startsWith('GRND')||d.length<224){ showErr('This looks like a Seaboard GRAND, which this page does not support.'); return; }
     const fw=txt(d,22,8); fwMajor=parseInt(fw,10)||1;
     const mpe=d[OFF.mpe]!==0, f=d[OFF.first], l=d[OFF.last], m=d[OFF.master];
     const s={mode:mpe?0:(f===l&&l===m?2:1),zone:mpe&&m===15?1:0,members:Math.min(16,Math.max(1,l-f+1)),
@@ -275,8 +275,8 @@ function onMidi(e){
     if(!s.fixVal) s.fixVal=100;
     dev=s; cur={...cur,...s}; dirty.clear(); render();
     const bat=d[OFF.bat];
-    $('devLine').textContent=`${out?out.name:'Seaboard RISE'} · firmware ${fw}${bat?` · batteri ${Math.round(bat/7*100)} %`:''}`;
-    status('Inställningar inlästa','on'); hideErr();
+    $('devLine').textContent=`${out?out.name:'Seaboard RISE'} · firmware ${fw}${bat?` · battery ${Math.round(bat/7*100)} %`:''}`;
+    status('Settings loaded','on'); hideErr();
   } else if(d[0]===0xF0) log('← '+hex([...d]).slice(0,120));
 }
 
@@ -299,29 +299,29 @@ function usePorts(){
   inp=access.inputs.get($('selIn').value)||null;
   if(inp) inp.onmidimessage=onMidi;
   $('btnRead').disabled=!out;
-  if(!out){ showErr('Hittar ingen MIDI-utgång. Koppla in RISE (eller para den via Bluetooth i appen) och tryck Anslut igen.'); return; }
-  demo=false; dev={}; status("Ansluten, läser…","on"); readState();
-  setTimeout(()=>{ if(!dev.mode&&dev.mode!==0) showErr('Inget svar från enheten. Kontrollera att rätt in- och utgång är valda och att SysEx tillåts.'); },2000);
+  if(!out){ showErr('No MIDI output found. Plug in the RISE (or pair it over Bluetooth in the app) and tap Connect again.'); return; }
+  demo=false; dev={}; status("Connected, reading…","on"); readState();
+  setTimeout(()=>{ if(!dev.mode&&dev.mode!==0) showErr('No reply from the device. Check that the right input and output are selected and that SysEx is allowed.'); },2000);
 }
 $('selOut').onchange=usePorts; $('selIn').onchange=usePorts;
 $('btnConnect').onclick=async()=>{
   hideErr();
-  if(!navigator.requestMIDIAccess){ showErr('Den här webbläsaren saknar Web MIDI. På iPhone: öppna sidan i MIDIWeb Browser eller Web MIDI Browser. På dator eller Android: använd Chrome eller Edge.'); return; }
+  if(!navigator.requestMIDIAccess){ showErr('This browser has no Web MIDI. On iPhone, open the page in MIDIWeb Browser or Web MIDI Browser. On a computer or Android, use Chrome or Edge.'); return; }
   try{ access=await navigator.requestMIDIAccess({sysex:true}); access.onstatechange=()=>fillPorts(); fillPorts(); }
-  catch(err){ showErr('MIDI-åtkomst nekades ('+err.message+'). SysEx måste tillåtas. Om sidan visas inbäddad kan du behöva öppna den direkt i stället.'); }
+  catch(err){ showErr('MIDI access was denied ('+err.message+'). SysEx must be allowed. If the page is shown embedded, you may need to open it directly instead.'); }
 };
 $('btnRead').onclick=readState;
-$('btnDemo').onclick=()=>{ demo=true; out=null; fwMajor=1; dev={...cur}; render(); hideErr(); status('Förhandsvisning'); $('devLine').textContent='Förhandsvisning: inget skickas, meddelandena visas i MIDI-loggen längst ned.'; };
+$('btnDemo').onclick=()=>{ demo=true; out=null; fwMajor=1; dev={...cur}; render(); hideErr(); status('Preview'); $('devLine').textContent='Preview: nothing is sent; the messages appear in the MIDI log at the bottom.'; };
 
 // ---- presets ----
 const KEY='rise-presets-v1';
 const loadMine=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return []}};
-const saveMine=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch{showErr('Kunde inte spara i den här webbläsaren.')}};
+const saveMine=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch{showErr('Could not save in this browser.')}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function renderPresets(){
   $('factory').innerHTML=FACTORY.map((p,i)=>`<button data-fp="${i}">${p.n}<small>${p.d}</small></button>`).join('');
   const mine=loadMine();
-  $('mine').innerHTML=mine.map((p,i)=>`<div class="user"><button data-up="${i}">${esc(p.n)}<small>${['MPE','Multi','Single'][p.v.mode]??''}</small></button><button data-del="${i}" aria-label="Ta bort ${esc(p.n)}">✕</button></div>`).join('');
+  $('mine').innerHTML=mine.map((p,i)=>`<div class="user"><button data-up="${i}">${esc(p.n)}<small>${['MPE','Multi Channel','Single Channel'][p.v.mode]??''}</small></button><button data-del="${i}" aria-label="Delete ${esc(p.n)}">✕</button></div>`).join('');
   $('mineEmpty').hidden=mine.length>0;
 }
 $('factory').onclick=e=>{const b=e.target.closest('[data-fp]'); if(b){applyPreset(FACTORY[+b.dataset.fp].v); status('Preset: '+FACTORY[+b.dataset.fp].n, demo?'':'on');}};
@@ -341,15 +341,15 @@ const ioNote=t=>{$('ioNote').textContent=t};
 let dl=null; window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{});
 $('btnExport').onclick=async()=>{
   const mine=loadMine();
-  if(!mine.length){ ioNote('Det finns inga egna presets att exportera än.'); return; }
-  const data=JSON.stringify({format:'rise-presets',version:1,exported:new Date().toLocaleString('sv-SE'),presets:mine},null,1);
+  if(!mine.length){ ioNote('There are no presets of your own to export yet.'); return; }
+  const data=JSON.stringify({format:'rise-presets',version:1,exported:new Date().toLocaleString(),presets:mine},null,1);
   const d=new Date(), pad=n=>String(n).padStart(2,'0');
   const filename=`RISE-presets ${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
   try{
     if(dl) await dl.save({filename,data});
     else { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:'application/json'})); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000); }
-    ioNote(`Exporterade ${mine.length} preset${mine.length>1?'s':''} till ${filename}.`);
-  }catch(err){ ioNote('Filen sparades inte'+(err&&err.message?' ('+err.message+')':'')+'.'); }
+    ioNote(`Exported ${mine.length} preset${mine.length>1?'s':''} to ${filename}.`);
+  }catch(err){ ioNote('The file was not saved'+(err&&err.message?' ('+err.message+')':'')+'.'); }
 };
 $('btnImport').onclick=()=>$('fileIn').click();
 function clean(v){
@@ -367,14 +367,14 @@ $('fileIn').onchange=async e=>{
   try{
     const j=JSON.parse(await file.text());
     const list=Array.isArray(j)?j:j.presets;
-    if(!Array.isArray(list)) throw new Error('hittar inga presets i filen');
+    if(!Array.isArray(list)) throw new Error('no presets found in the file');
     const got=list.filter(p=>p&&typeof p.n==='string'&&p.v&&typeof p.v==='object').map(p=>({n:p.n.slice(0,60),v:clean(p.v)})).filter(p=>Object.keys(p.v).length);
-    if(!got.length) throw new Error('filen innehöll inga giltiga presets');
+    if(!got.length) throw new Error('the file contained no valid presets');
     const names=new Set(got.map(p=>p.n));
     const m=loadMine().filter(p=>!names.has(p.n)).concat(got);
     saveMine(m); renderPresets();
-    ioNote(`Läste in ${got.length} preset${got.length>1?'s':''}. Presets med samma namn ersattes.`);
-  }catch(err){ ioNote('Kunde inte läsa filen: '+err.message+'.'); }
+    ioNote(`Imported ${got.length} preset${got.length>1?'s':''}. Presets with the same name were replaced.`);
+  }catch(err){ ioNote('Could not read the file: '+err.message+'.'); }
 };
 
 renderPresets(); render();
